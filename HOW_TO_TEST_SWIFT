@@ -1,0 +1,120 @@
+# How To Test Swift Tasks In This Package
+
+Run commands from:
+
+```bash
+cd /Users/bilolbekrayimov/games/SwiftUi/TestPrep/YandexSummerSchoolPrep
+```
+
+## New Task Format
+
+Each task is now a normal Swift function exercise.
+
+You do **not** need:
+
+- `FastScanner`
+- `stdin`
+- `print(...)`
+
+You only edit the function body and return the answer.
+
+Example shape:
+
+```swift
+public enum Solution {
+    public static func solve(values: [Int]) -> Int {
+        // write the algorithm here
+        return 0
+    }
+}
+```
+
+The placeholder return is there only so the file compiles before you solve it.
+
+## Where You Write Code
+
+Each task file now lives as `Solution.swift` inside its task folder.
+
+Examples:
+
+- `test_prep_01/Sources/test_prep_01_a/Solution.swift`
+- `test_prep_02/Sources/test_prep_02_b/Solution.swift`
+- `test_prep_10/Sources/test_prep_10_d/Solution.swift`
+
+## Individual Task Commands
+
+Each task still has its own command:
+
+```bash
+make test-01-a
+make test-01-b
+make test-02-c
+make test-10-d
+```
+
+If you want the full list:
+
+```bash
+make list-test-commands
+```
+
+## What `make test-XX-y` Does
+
+The command calls your task function directly with 5 prepared cases.
+
+For every case it prints:
+
+- green `PASS` or red `FAIL`
+- the case name
+- the typed function parameters used
+- the expected answer
+- the returned answer
+- the reason
+
+So the workflow is:
+
+1. open the task file
+2. implement `Solution.solve(...)`
+3. return the answer
+4. run `make test-XX-y`
+
+## Important Rule
+
+Do not add `print(...)` in the task solution.
+
+Return the answer from the function.
+
+The checker and tests call your function directly.
+
+The report shows the real function parameters, for example:
+
+```text
+values: [1, 2, 1, 3, 4]
+windowSize: 3
+```
+
+instead of raw stdin text.
+
+## Example
+
+If you are solving task `01-a`, edit:
+
+```text
+test_prep_01/Sources/test_prep_01_a/Solution.swift
+```
+
+Then run:
+
+```bash
+make test-01-a
+```
+
+## Normal XCTest Still Works
+
+If you want the regular test runner too:
+
+```bash
+swift test --filter TestPrep01ATests
+```
+
+But `make test-01-a` is easier to read because it prints every case clearly.
